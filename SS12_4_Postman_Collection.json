@@ -1,0 +1,166 @@
+{
+	"info": {
+		"_postman_id": "ss12-4-student-api",
+		"name": "SS12_4 - Student API (AOP + Logging + Exception Handler)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Create Student",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"studentCode\": \"SV001\",\n    \"fullName\": \"Nguyen Van A\",\n    \"major\": \"Computer Science\",\n    \"gpa\": 3.5\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/students",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "students"]
+				}
+			}
+		},
+		{
+			"name": "2. Create Student 2",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"studentCode\": \"SV002\",\n    \"fullName\": \"Tran Thi B\",\n    \"major\": \"Information Technology\",\n    \"gpa\": 3.8\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/students",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "students"]
+				}
+			}
+		},
+		{
+			"name": "3. Get All Students",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "http://localhost:8080/api/students",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "students"]
+				}
+			}
+		},
+		{
+			"name": "4. Get Student By ID (Exists)",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "http://localhost:8080/api/students/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "students", "1"]
+				}
+			}
+		},
+		{
+			"name": "5. Get Student By ID (NOT FOUND - 404)",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "http://localhost:8080/api/students/999",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "students", "999"]
+				}
+			}
+		},
+		{
+			"name": "6. Update Student",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"studentCode\": \"SV001\",\n    \"fullName\": \"Nguyen Van A Updated\",\n    \"major\": \"Software Engineering\",\n    \"gpa\": 3.9\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/students/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "students", "1"]
+				}
+			}
+		},
+		{
+			"name": "7. Update Student (NOT FOUND - 404)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"studentCode\": \"SV999\",\n    \"fullName\": \"Not Exist\",\n    \"major\": \"Unknown\",\n    \"gpa\": 0.0\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/students/999",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "students", "999"]
+				}
+			}
+		},
+		{
+			"name": "8. Delete Student",
+			"request": {
+				"method": "DELETE",
+				"url": {
+					"raw": "http://localhost:8080/api/students/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "students", "1"]
+				}
+			}
+		},
+		{
+			"name": "9. Delete Student (NOT FOUND - 404)",
+			"request": {
+				"method": "DELETE",
+				"url": {
+					"raw": "http://localhost:8080/api/students/999",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "students", "999"]
+				}
+			}
+		}
+	]
+}
